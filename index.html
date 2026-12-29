@@ -1583,6 +1583,7 @@ function clearGrillFX() {
 
 function startRound() {
   ac(); restoreGame();
+  G.gen++;
   makeOrders();
   G.orderIdx = 0; G.cardLocked = false; G.landing = [{}, {}];
   G.finished = false; G.paused = false;
@@ -1669,10 +1670,11 @@ function completeOrder(idx, order) {
   t.ready = true; t.readyAt = performance.now();
   renderAll();
   const grill = $('#grill' + idx);
+  const gen = G.gen;
   grill.classList.add('seasoned', 'brushing');
-  setTimeout(() => { grill.classList.remove('brushing'); }, 1500);
+  setTimeout(() => { if (gen === G.gen) grill.classList.remove('brushing'); }, 1500);
   sfx.sizzle();
-  setTimeout(() => { if (G.running && !G.finished && !G.cardLocked) sfx.ding(); }, 700);
+  setTimeout(() => { if (gen === G.gen && G.running && !G.finished && !G.cardLocked) sfx.ding(); }, 700);
 }
 
 function nextCard() {
@@ -1698,6 +1700,7 @@ function sparks(container) {
 
 function ringBell() {
   if (!G.running || G.paused || G.finished || G.cardLocked) return;
+  const gen = G.gen;
   sfx.bell();
   bellEl.classList.remove('ringing'); void bellEl.offsetWidth; bellEl.classList.add('ringing');
   setTimeout(() => bellEl.classList.remove('ringing'), 620);
@@ -1722,8 +1725,9 @@ function ringBell() {
   const names = teamNames();
   callBannerEl.textContent = '🍢 ' + names[win] + ' 완성!';
   callBannerEl.classList.add('show');
-  setTimeout(() => { if (G.running && !G.finished) speak('꼬지 나왔습니다!'); }, 480);
+  setTimeout(() => { if (gen === G.gen && G.running && !G.finished) speak('꼬지 나왔습니다!'); }, 480);
   setTimeout(() => {
+    if (gen !== G.gen) return;
     grill.classList.remove('complete');
     if (G.running && !G.finished) nextCard();
     else { callBannerEl.classList.remove('show'); G.cardLocked = false; }
@@ -1736,6 +1740,7 @@ function ringBell() {
 function finishRound() {
   if (G.finished || !G.running) return;
   G.finished = true; G.running = false;
+  G.gen++;
   cancelAnimationFrame(G.raf);
   // 시간이 딱 끝나는 순간 완성해서 아직 종을 안 쳤어도 인정
   const readyLeft = G.teams.filter(t => t.ready).sort((a, b) => a.readyAt - b.readyAt);
@@ -1760,7 +1765,8 @@ function finishRound() {
   sfx.fanfare(actx ? actx.destination : null);
   const names = teamNames();
   const line = a === b ? '무승부예요!' : names[a > b ? 0 : 1] + ' 승리!';
-  setTimeout(() => { if (G.finished) speak(line); }, 500);
+  const endGen = G.gen;
+  setTimeout(() => { if (G.finished && endGen === G.gen) speak(line); }, 500);
   spawnConfetti();
 }
 
