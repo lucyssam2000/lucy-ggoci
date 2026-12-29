@@ -93,10 +93,37 @@ img{pointer-events:none}
 .camp-corners span{white-space:nowrap;letter-spacing:2px}
 .start-wrap{
   position:relative; z-index:2;
-  display:flex; align-items:center; justify-content:center;
-  gap:clamp(8px, 2.4vw, 44px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(4px, 1.25vh, 16px);
   width:min(1260px, 96vw);
   padding:clamp(4px, 1.2vh, 14px) clamp(4px, 1.2vw, 18px);
+}
+.start-body{display:flex; align-items:center; justify-content:center; gap:clamp(8px, 2.4vw, 44px); width:100%}
+
+/* ---------- 캠핑장 입구 아치 간판: 🏕️ 숲속 모닥불 캠핑장 ---------- */
+.camp-gate{
+  position:relative; flex:none; align-self:center;
+  width:clamp(300px, 50vh, 560px); aspect-ratio:520 / 114;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+}
+.gate-art{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+.gate-sign{
+  position:absolute; left:11.5%; right:11.5%; top:43.8%; bottom:8.8%;
+  display:flex; align-items:center; justify-content:center; gap:.32em;
+  padding:0 clamp(6px, 1.1vw, 16px);
+  border-radius:clamp(6px, 1vh, 11px);
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 32px),
+    radial-gradient(130% 190% at 50% -35%, #a97341 0%, #7d5029 48%, #5a371a 100%);
+  border:clamp(2px, .38vh, 4px) solid #2b170b;
+  box-shadow:0 clamp(2px,.45vh,5px) 0 #241106, inset 0 2px 0 rgba(255,220,160,.32), inset 0 -3px 0 rgba(0,0,0,.3);
+  white-space:nowrap;
+}
+.gate-sign::before{content:""; position:absolute; inset:4px; border:1.6px dashed rgba(255,225,170,.34); border-radius:inherit; pointer-events:none}
+.gate-emoji{font-size:clamp(17px, 2.72vh, 29px); line-height:1; filter:drop-shadow(0 2px 0 rgba(40,20,8,.65))}
+.gate-name{
+  font-family:var(--font-title); font-size:clamp(18px, 2.8vh, 30px); line-height:1; letter-spacing:.5px;
+  color:#fff1d0; text-shadow:0 2.5px 0 #3a2110, 0 0 16px rgba(255,190,70,.35);
 }
 /* 꼬마 요리사 전루시 (원본 일러스트 그대로) */
 .chef-card{
@@ -115,12 +142,12 @@ img{pointer-events:none}
 }
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 .chef-img{position:relative; z-index:1; width:100%; height:100%; display:block; object-fit:contain; mix-blend-mode:multiply}
-.camp-tag{
-  position:absolute; z-index:3; bottom:3.2%; left:50%; transform:translateX(-50%) rotate(-2deg);
-  font-family:var(--font-title); font-size:clamp(11px, 1.9vh, 19px); color:#fff1d0; white-space:nowrap;
-  background:linear-gradient(180deg,#8a5a32,#5f3a1e); border:2px solid #d9a45c; border-radius:10px;
-  padding:clamp(1px,.4vh,4px) clamp(8px,1.2vw,16px);
-  box-shadow:0 4px 0 #2b170b, inset 0 1px 0 rgba(255,225,170,.35);
+.chef-name{
+  position:absolute; z-index:3; bottom:3.4%; left:50%; transform:translateX(-50%) rotate(-1.5deg);
+  font-family:var(--font-title); font-size:clamp(10px, 1.62vh, 16px); color:#fff5e2; white-space:nowrap;
+  background:linear-gradient(180deg,#ff8fab,#d92f62); border:2px solid #fff1d0; border-radius:999px;
+  padding:clamp(1px,.32vh,3px) clamp(8px,1.1vw,15px); letter-spacing:.5px;
+  box-shadow:0 3px 0 rgba(120,20,50,.8), 0 5px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,220,230,.55);
 }
 .start-main{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:clamp(5px, 1.15vh, 12px)}
 .title-sign{position:relative; text-align:center}
@@ -146,7 +173,16 @@ img{pointer-events:none}
 }
 .sign-board h1 .t1{color:#ff9ab8}
 .sign-board h1 .t2{color:#ffd166}
-.howto{margin:clamp(4px,.9vh,8px) 0 0; font-family:var(--font-title); font-size:clamp(13px, 2.2vh, 21px); color:#ffe6b0; text-shadow:0 2px 0 rgba(40,20,8,.85); white-space:nowrap}
+.story{
+  display:block; width:fit-content; margin:clamp(4px,.85vh,9px) auto 0; max-width:100%;
+  font-family:var(--font-title); font-size:clamp(12px, 1.78vh, 18px); line-height:1.28; color:#fff6e2;
+  background:linear-gradient(180deg, rgba(64,36,16,.86), rgba(40,22,10,.9));
+  border:2px solid rgba(255,205,120,.55); border-radius:999px;
+  padding:clamp(2px,.45vh,5px) clamp(10px,1.5vw,20px);
+  text-shadow:0 1.5px 0 rgba(30,16,6,.9); box-shadow:0 3px 10px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,230,180,.22);
+  text-wrap:balance; word-break:keep-all;
+}
+.howto{margin:clamp(3px,.65vh,6px) 0 0; font-family:var(--font-title); font-size:clamp(11px, 1.68vh, 17px); color:#ffe6b0; text-shadow:0 2px 0 rgba(40,20,8,.85); white-space:nowrap}
 .howto b{color:#ffd166}
 
 /* 메뉴 판 */
@@ -785,26 +821,39 @@ body.low-mode .camp-deco{display:none}
   .call-banner{top:8px; font-size:clamp(17px, 2.8dvh, 22px)}
 
   /* 시작 화면 */
-  .start-wrap{flex-direction:column; gap:clamp(3px, 1dvh, 10px); width:min(560px, 100vw); padding:6px 10px 8px}
-  .chef-card{width:min(46vw, 22dvh, 210px)}
-  .camp-tag{font-size:clamp(10px, 1.6dvh, 13px)}
-  .title-arch{width:min(210px, 52vw); margin-bottom:-24px}
-  .sign-board h1{font-size:clamp(28px, 5.4dvh, 46px)}
-  .howto{font-size:clamp(12px, 1.9dvh, 16px); margin-top:3px}
-  .start-main{gap:clamp(4px, 1dvh, 9px); width:100%}
-  .menu-board{width:100%; padding:10px 8px 8px; gap:5px; border-radius:14px}
+  .start-wrap{gap:clamp(4px, 1.1dvh, 10px); width:min(560px, 100vw); padding:4px 8px 8px}
+  .camp-gate{width:min(88vw, 420px)}
+  .gate-emoji{font-size:clamp(13.5px, 2.3dvh, 21px)}
+  .gate-name{font-size:clamp(14px, 2.3dvh, 21px)}
+  .start-body{flex-direction:column; gap:clamp(2px, .9dvh, 9px); width:100%}
+  .chef-card{width:min(42vw, 19.5dvh, 200px)}
+  .chef-name{font-size:clamp(9.5px, 1.55dvh, 14px); padding:1px clamp(7px, 2.4vw, 13px)}
+  .title-arch{width:min(186px, 47vw); margin-bottom:-21px}
+  .sign-board h1{font-size:clamp(26px, 5.1dvh, 42px)}
+  .story{font-size:clamp(11px, 1.92dvh, 15.5px); padding:2px 10px; margin-top:6px; border-radius:14px}
+  .howto{font-size:clamp(10.5px, 1.65dvh, 14.5px); margin-top:3px}
+  .start-main{gap:clamp(3px, .85dvh, 8px); width:100%}
+  .menu-board{width:100%; padding:7px 7px; gap:4px; border-radius:14px}
   .menu-row{gap:5px}
-  .menu-label{font-size:12px; padding:4px 6px; min-width:54px}
+  .menu-label{font-size:11.5px; padding:3px 5px; min-width:48px}
   .seg{gap:4px}
-  .seg button{font-size:clamp(12px, 1.8dvh, 14px); padding:6px 2px}
-  .name-field input{font-size:16px; padding:5px 0}
-  .cum-bar{padding:3px 8px; gap:4px; border-radius:22px}
-  .cum-title{font-size:11px}
-  .cum-name{font-size:10.5px; max-width:21vw; padding:1px 5px}
+  .seg button{font-size:clamp(11.5px, 1.75dvh, 14px); padding:5px 2px}
+  .row-names{flex-wrap:wrap; row-gap:4px}
+  .row-names .menu-label{align-self:flex-start}
+  .row-names .names{flex:1 1 100%; gap:5px}
+  .name-field{gap:4px; padding:0 5px}
+  .name-field .dot{width:9px; height:9px; border-width:1.5px}
+  .name-field input{font-size:16px; padding:4px 0}
+  .cum-bar{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; grid-template-areas:"t t sc" "n0 n1 rs"; align-items:center; column-gap:4px; row-gap:3px; width:100%; max-width:none; padding:4px 8px 5px; border-radius:16px}
+  .cum-title{grid-area:t; justify-self:start; font-size:12px}
+  .cum-nums{grid-area:sc; justify-self:end}
   .cum-nums b{font-size:20px}
   .cum-nums i{font-size:15px}
-  .cum-reset{font-size:10.5px; padding:2px 8px}
-  .start-btn{font-size:clamp(21px, 3.4dvh, 28px); padding:8px 28px}
+  .cum-name{max-width:none; display:block; text-align:center; overflow:hidden; text-overflow:ellipsis; font-size:12px; padding:2px 6px}
+  .cum-name.t0{grid-area:n0}
+  .cum-name.t1{grid-area:n1}
+  .cum-reset{grid-area:rs; font-size:11px; padding:2px 8px; min-height:26px}
+  .start-btn{font-size:clamp(21px, 3.4dvh, 28px); padding:7px 26px}
   .sound-pill{font-size:12px; padding:3px 9px}
   .camp-corners{font-size:clamp(18px, 3vh, 26px)}
   .result-wrap{gap:6px}
@@ -813,12 +862,27 @@ body.low-mode .camp-deco{display:none}
   .result-actions .start-btn{font-size:clamp(18px, 3dvh, 26px)}
 }
 @media (orientation:portrait) and (max-height: 700px){
-  .chef-card{width:min(40vw, 18dvh, 170px)}
+  .start-wrap{gap:4px}
+  .camp-gate{width:min(84vw, 350px)}
+  .start-body{gap:2px}
+  .chef-card{width:min(37vw, 16.5dvh, 170px)}
+  .title-arch{width:min(160px, 42vw); margin-bottom:-22px}
+  .title-sign{margin-bottom:4px}
+  .story{font-size:11px; margin-top:5px; padding:1px 9px}
+  .howto{font-size:10.5px; margin-top:2px}
+  .start-main{gap:3px}
+  .menu-board{padding:6px 7px; gap:3px}
+  .menu-label{padding:2px 5px}
+  .seg button{padding:4px 2px}
+  .row-names{row-gap:3px}
+  .name-field input{padding:3px 0}
+  .cum-bar{padding:3px 8px 4px; row-gap:2px}
+  .cum-nums b{font-size:18px}
   .seq{height:40px}
   .grill{height:58px}
   .t-name{font-size:14px}
   .t-count{font-size:13px}
-  .start-btn{font-size:19px; padding:6px 22px}
+  .start-btn{font-size:19px; padding:5px 22px}
   .sign-board h1{font-size:26px}
 }
 
@@ -858,11 +922,17 @@ body.low-mode .camp-deco{display:none}
   .bell-tip{display:none}
   body.low-mode #lowBand{height:clamp(18px, 6vh, 30px)}
   .lb-txt{display:none}
-  .start-wrap{gap:8px; padding:2px 8px}
+  .start-wrap{gap:4px; padding:2px 8px}
+  .camp-gate{width:min(360px, 64vh)}
+  .gate-emoji{font-size:14px}
+  .gate-name{font-size:15px}
+  .start-body{gap:8px}
   .chef-card{width:min(22vw, 52dvh, 190px)}
-  .camp-tag{display:none}
+  .chef-name{display:none}
   .title-arch{width:170px; margin-bottom:-22px}
+  .title-sign{width:100%}
   .sign-board h1{font-size:26px}
+  .story{font-size:10.5px; margin-top:2px; padding:1px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:94%}
   .howto{font-size:12px; margin-top:2px}
   .start-main{gap:3px}
   .menu-board{padding:4px 8px; gap:3px; width:min(520px,100%)}
@@ -905,16 +975,59 @@ body.low-mode .camp-deco{display:none}
   </button>
   <div class="camp-corners" aria-hidden="true"><span>🌲⛺</span><span>⛺🌲</span></div>
   <div class="start-wrap">
-    <div class="chef-card">
-      <img class="chef-img" src="assets/chef-lucy.webp" alt="양갈래 땋은 머리에 하얀 요리사 모자와 하얀 요리사복, 빨간 앞치마를 입고 꼬지를 든 꼬마 요리사. 요리사복 왼쪽 가슴에 전루시라고 작게 새겨져 있다">
-      <span class="camp-tag">🏕️ 숲속 모닥불 캠핑장</span>
-    </div>
-    <div class="start-main">
-      <div class="title-sign">
-        <svg class="title-arch" viewBox="0 -18 340 110" role="img" aria-label="꼬마 요리사"><defs><path id="archPath" d="M 20 88 A 200 200 0 0 1 320 88" fill="none"/></defs><text><textPath href="#archPath" startOffset="50%" text-anchor="middle">꼬마 요리사</textPath></text></svg>
-        <div class="sign-board"><h1><span class="t1">꼬지</span> <span class="t2">숯불구이</span></h1></div>
-        <p class="howto"><b>순서대로</b> 꽂고, 종을 <b>딱!</b> 🔔</p>
+    <header class="camp-gate" role="img" aria-label="숲속 모닥불 캠핑장 입구 간판">
+      <svg class="gate-art" viewBox="0 0 520 114" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ggPost" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5a371a"/><stop offset=".35" stop-color="#8a5a32"/><stop offset=".7" stop-color="#a06c3e"/><stop offset="1" stop-color="#4a2b13"/>
+          </linearGradient>
+          <linearGradient id="ggBeam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b07a48"/><stop offset="1" stop-color="#6b4226"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="20" cy="112" rx="19" ry="6" fill="#1f4d34"/>
+        <ellipse cx="48" cy="113" rx="13" ry="4.5" fill="#1f4d34"/>
+        <ellipse cx="472" cy="113" rx="13" ry="4.5" fill="#1f4d34"/>
+        <ellipse cx="500" cy="112" rx="19" ry="6" fill="#1f4d34"/>
+        <g stroke="#2b170b" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="14" y="38" width="26" height="76" rx="5" fill="url(#ggPost)"/>
+          <rect x="480" y="38" width="26" height="76" rx="5" fill="url(#ggPost)"/>
+          <path d="M7 42 L27 12 L47 42 Z" fill="#8a5a32"/>
+          <path d="M473 42 L493 12 L513 42 Z" fill="#8a5a32"/>
+        </g>
+        <g stroke-linecap="round">
+          <path d="M140 21 L140 54" stroke="#2b170b" stroke-width="7"/>
+          <path d="M380 21 L380 54" stroke="#2b170b" stroke-width="7"/>
+          <path d="M140 21 L140 54" stroke="#ecd49f" stroke-width="3.6"/>
+          <path d="M380 21 L380 54" stroke="#ecd49f" stroke-width="3.6"/>
+        </g>
+        <path d="M27 40 Q260 -12 493 40" fill="none" stroke="#2b170b" stroke-width="22" stroke-linecap="round"/>
+        <path d="M27 40 Q260 -12 493 40" fill="none" stroke="url(#ggBeam)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M27 40 Q260 -12 493 40" transform="translate(0,-3.4)" fill="none" stroke="rgba(255,225,170,.34)" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="#3a2110" stroke-width="2" stroke-linecap="round">
+          <path d="M73.6 30.6 V37.6"/><path d="M157.5 19 V26"/><path d="M260 14 V21"/><path d="M362.5 19 V26"/><path d="M446.4 30.6 V37.6"/>
+        </g>
+        <g fill="#ffcf5e" opacity=".25">
+          <circle cx="73.6" cy="41.6" r="8"/><circle cx="157.5" cy="30" r="8"/><circle cx="260" cy="25" r="8"/><circle cx="362.5" cy="30" r="8"/><circle cx="446.4" cy="41.6" r="8"/>
+        </g>
+        <g fill="#ffd873" stroke="#7a4a16" stroke-width="1.5">
+          <circle cx="73.6" cy="41.6" r="3.8"/><circle cx="157.5" cy="30" r="3.8"/><circle cx="260" cy="25" r="3.8"/><circle cx="362.5" cy="30" r="3.8"/><circle cx="446.4" cy="41.6" r="3.8"/>
+        </g>
+      </svg>
+      <div class="gate-sign"><span class="gate-emoji">🏕️</span> <span class="gate-name">숲속 모닥불 캠핑장</span></div>
+    </header>
+    <div class="start-body">
+      <div class="chef-card">
+        <img class="chef-img" src="assets/chef-lucy.webp" alt="양갈래 땋은 머리에 하얀 요리사 모자와 하얀 요리사복, 빨간 앞치마를 입고 꼬지를 든 꼬마 요리사. 요리사복 왼쪽 가슴에 전루시라고 작게 새겨져 있다">
+        <span class="chef-name">꼬마 요리사 전루시</span>
       </div>
+      <div class="start-main">
+        <div class="title-sign">
+          <svg class="title-arch" viewBox="0 -18 340 110" role="img" aria-label="꼬마 요리사"><defs><path id="archPath" d="M 20 88 A 200 200 0 0 1 320 88" fill="none"/></defs><text><textPath href="#archPath" startOffset="50%" text-anchor="middle">꼬마 요리사</textPath></text></svg>
+          <div class="sign-board"><h1><span class="t1">꼬지</span> <span class="t2">숯불구이</span></h1></div>
+          <p class="story">숲속 모닥불 캠핑장에서 벌어지는 꼬마 요리사의 꼬지 숯불구이 한 판!</p>
+          <p class="howto"><b>순서대로</b> 끼워 숯불 꼬지를 만들어요! 🔔</p>
+        </div>
       <div class="menu-board">
         <div class="menu-row">
           <span class="menu-label">난이도</span>
@@ -927,12 +1040,12 @@ body.low-mode .camp-deco{display:none}
         <div class="menu-row">
           <span class="menu-label">시간</span>
           <div class="seg" data-group="duration">
-            <button type="button" data-val="30">30초</button>
-            <button type="button" data-val="60" class="on">1분</button>
+            <button type="button" data-val="30" class="on">30초</button>
+            <button type="button" data-val="60">1분</button>
             <button type="button" data-val="120">2분</button>
           </div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row row-names">
           <span class="menu-label">팀 이름</span>
           <div class="names">
             <label class="name-field t0"><i class="dot"></i><input id="name0" maxlength="12" value="간장 양념 꼬지" aria-label="첫 번째 팀 이름" autocomplete="off" spellcheck="false"></label>
@@ -956,6 +1069,7 @@ body.low-mode .camp-deco{display:none}
       </div>
       <button id="startBtn" class="start-btn" type="button"><span class="spud">🍢</span> 꼬지 끼우기 시작</button>
     </div>
+    </div>
   </div>
 </section>
 
@@ -970,7 +1084,7 @@ body.low-mode .camp-deco{display:none}
     <div class="hud-center">
       <div class="hud-main">
         <div id="seriesBadge" class="series-badge" aria-label="누적 스코어" title="누적 스코어"><span class="sb-ico">🏆</span> <b class="sb0">0</b><span class="sb-col">:</span><b class="sb1">0</b></div>
-        <div class="timer-wrap"><span id="timer" class="timer">60</span><span class="timer-unit">초</span></div>
+        <div class="timer-wrap"><span id="timer" class="timer">30</span><span class="timer-unit">초</span></div>
         <div class="hud-side" aria-hidden="true"></div>
       </div>
       <div class="bar"><div id="barFill" class="bar-fill"></div></div>
@@ -1080,7 +1194,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
    설정 / 상수
    ------------------------------------------------------------ */
 const DEFAULT_NAMES = ['간장 양념 꼬지', '매운 양념 꼬지'];
-const settings = { duration: 60, len: 4, names: [...DEFAULT_NAMES], low: false };
+const settings = { duration: 30, len: 4, names: [...DEFAULT_NAMES], low: false };
 let muted = false;
 try { muted = localStorage.getItem('ggoci-muted') === '1'; } catch (e) {}
 try { settings.low = localStorage.getItem('ggoci-low') === '1'; } catch (e) {}
@@ -1412,7 +1526,7 @@ let callBannerEl = null, bellEl = null, bellColEl = null;
 
 const G = {
   running: false, paused: false, finished: false, gen: 0,
-  duration: 60, endAt: 0, remainMs: 0, raf: 0, lastSec: -1,
+  duration: 30, endAt: 0, remainMs: 0, raf: 0, lastSec: -1,
   orders: [], orderIdx: 0, cardLocked: false, landing: [{}, {}],
   teams: [], doneCnt: [0, 0], lastWinner: -1, streak: [0, 0]
 };
