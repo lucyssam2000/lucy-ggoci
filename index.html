@@ -125,30 +125,13 @@ img{pointer-events:none}
   font-family:var(--font-title); font-size:clamp(18px, 2.8vh, 30px); line-height:1; letter-spacing:.5px;
   color:#fff1d0; text-shadow:0 2.5px 0 #3a2110, 0 0 16px rgba(255,190,70,.35);
 }
-/* 꼬마 요리사 전루시 (원본 일러스트 그대로) */
-.chef-card{
-  position:relative; flex:none; isolation:isolate; overflow:hidden;
-  width:min(30vw, 56vh, 470px); aspect-ratio:1407 / 1759;
-  border-radius:clamp(18px,3vh,34px);
-  background:radial-gradient(ellipse at 50% 42%, #fffdf7 0%, #fffaf0 58%, #fff2dc 100%);
-  border:clamp(3px,.5vh,5px) solid #ffd166;
-  box-shadow:0 clamp(6px,1vh,10px) 0 rgba(40,20,10,.55), 0 0 46px rgba(255,170,70,.45), inset 0 0 0 3px rgba(255,248,232,.9);
-  transform:rotate(-1.2deg);
+/* 꼬마 요리사 전루시 — 모닥불에 꼬지 굽는 누끼(투명) 일러스트. 카드 테두리·이름표 없이 밤 캠핑장 위에 자연스럽게 */
+.chef-art{
+  position:relative; flex:none; display:flex; align-items:flex-end; justify-content:center;
+  height:clamp(200px, 57vh, 560px); aspect-ratio:896 / 1120;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,150,60,.32));
 }
-.chef-card::before{
-  content:""; position:absolute; inset:-22%; z-index:0; pointer-events:none;
-  background:repeating-conic-gradient(from 0deg, rgba(255,196,90,.24) 0 6deg, transparent 6deg 18deg);
-  animation:spinSlow 60s linear infinite;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.chef-img{position:relative; z-index:1; width:100%; height:100%; display:block; object-fit:contain; mix-blend-mode:multiply}
-.chef-name{
-  position:absolute; z-index:3; bottom:3.4%; left:50%; transform:translateX(-50%) rotate(-1.5deg);
-  font-family:var(--font-title); font-size:clamp(10px, 1.62vh, 16px); color:#fff5e2; white-space:nowrap;
-  background:linear-gradient(180deg,#ff8fab,#d92f62); border:2px solid #fff1d0; border-radius:999px;
-  padding:clamp(1px,.32vh,3px) clamp(8px,1.1vw,15px); letter-spacing:.5px;
-  box-shadow:0 3px 0 rgba(120,20,50,.8), 0 5px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,220,230,.55);
-}
+.chef-art img{display:block; width:100%; height:100%; object-fit:contain; pointer-events:none}
 .start-main{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:clamp(5px, 1.15vh, 12px)}
 .title-sign{position:relative; text-align:center}
 .title-arch{display:block; width:clamp(190px, 42vh, 330px); height:auto; margin:0 auto clamp(-38px,-5.2vh,-22px); overflow:visible}
@@ -626,6 +609,13 @@ body.low-mode #lowBand{height:clamp(24px, 8.2vh, 82px)}
 #bellCol.ready .bell-tip{opacity:1; transform:translate(-50%,0) scale(1); animation:ribbonPulse .55s ease-in-out infinite alternate}
 .camp-deco{width:clamp(68px, 9.4vmin, 134px); pointer-events:none; filter:drop-shadow(0 0 14px rgba(255,140,40,.55))}
 .camp-deco svg{display:block; width:100%; height:auto; overflow:visible}
+/* 전자칠판(가로 >860px): 종을 재료 1행(첫째 줄) 옆 중앙 높이로 올리고 원형 아바타는 그 위에 나란히 (좌표는 JS layoutBell이 계산) */
+#bellCol.stacked{display:block; padding-bottom:0}
+#bellCol.stacked .bell-stage{position:absolute; left:50%; top:var(--bell-cy, 50%); transform:translate(-50%,-50%)}
+#bellCol.stacked .chef-badge{position:absolute; left:50%; top:var(--badge-cy, 20%); transform:translate(-50%,-50%)}
+#bellCol.stacked .camp-deco{position:absolute; left:50%; bottom:clamp(6px, 2vh, 18px); transform:translateX(-50%)}
+body.low-mode #bellCol.stacked{padding-bottom:0}
+body.low-mode #bellCol.stacked .camp-deco{display:none}
 /* 낮춤 모드: 종과 친구를 화면 아래쪽으로 내려요 */
 body.low-mode #bellCol{justify-content:flex-end; padding-bottom:clamp(8px, 2vh, 20px)}
 body.low-mode .camp-deco{display:none}
@@ -826,8 +816,7 @@ body.low-mode .camp-deco{display:none}
   .gate-emoji{font-size:clamp(13.5px, 2.3dvh, 21px)}
   .gate-name{font-size:clamp(14px, 2.3dvh, 21px)}
   .start-body{flex-direction:column; gap:clamp(2px, .9dvh, 9px); width:100%}
-  .chef-card{width:min(42vw, 19.5dvh, 200px)}
-  .chef-name{font-size:clamp(9.5px, 1.55dvh, 14px); padding:1px clamp(7px, 2.4vw, 13px)}
+  .chef-art{height:clamp(130px, 21dvh, 210px)}
   .title-arch{width:min(186px, 47vw); margin-bottom:-21px}
   .sign-board h1{font-size:clamp(26px, 5.1dvh, 42px)}
   .story{font-size:clamp(11px, 1.92dvh, 15.5px); padding:2px 10px; margin-top:6px; border-radius:14px}
@@ -865,7 +854,7 @@ body.low-mode .camp-deco{display:none}
   .start-wrap{gap:4px}
   .camp-gate{width:min(84vw, 350px)}
   .start-body{gap:2px}
-  .chef-card{width:min(37vw, 16.5dvh, 170px)}
+  .chef-art{height:clamp(110px, 17.5dvh, 180px)}
   .title-arch{width:min(160px, 42vw); margin-bottom:-22px}
   .title-sign{margin-bottom:4px}
   .story{font-size:11px; margin-top:5px; padding:1px 9px}
@@ -927,8 +916,7 @@ body.low-mode .camp-deco{display:none}
   .gate-emoji{font-size:14px}
   .gate-name{font-size:15px}
   .start-body{gap:8px}
-  .chef-card{width:min(22vw, 52dvh, 190px)}
-  .chef-name{display:none}
+  .chef-art{height:min(54dvh, 200px)}
   .title-arch{width:170px; margin-bottom:-22px}
   .title-sign{width:100%}
   .sign-board h1{font-size:26px}
@@ -1017,9 +1005,8 @@ body.low-mode .camp-deco{display:none}
       <div class="gate-sign"><span class="gate-emoji">🏕️</span> <span class="gate-name">숲속 모닥불 캠핑장</span></div>
     </header>
     <div class="start-body">
-      <div class="chef-card">
-        <img class="chef-img" src="assets/chef-lucy.webp" alt="양갈래 땋은 머리에 하얀 요리사 모자와 하얀 요리사복, 빨간 앞치마를 입고 꼬지를 든 꼬마 요리사. 요리사복 왼쪽 가슴에 전루시라고 작게 새겨져 있다">
-        <span class="chef-name">꼬마 요리사 전루시</span>
+      <div class="chef-art">
+        <img src="assets/chef-lucy-grill.webp" alt="하얀 요리사 모자와 빨간 앞치마를 입은 꼬마 요리사가 숲속 모닥불 앞에서 나무 꼬치를 들고 맛있게 꼬지를 굽고 있는 모습">
       </div>
       <div class="start-main">
         <div class="title-sign">
@@ -1594,6 +1581,32 @@ function buildArena() {
   bellColEl = $('#bellCol');
 }
 
+/* 전자칠판(가로 >860px): 종을 재료 1행(첫째 줄) 옆 중앙 높이에 맞추고 원형 아바타는 종 바로 위에 */
+function layoutBell() {
+  if (!bellColEl || !bellEl) return;
+  const stacked = window.matchMedia('(orientation: landscape)').matches && window.innerWidth > 860 && window.innerHeight > 520;
+  bellColEl.classList.toggle('stacked', stacked);
+  if (!stacked) {
+    bellColEl.style.removeProperty('--bell-cy');
+    bellColEl.style.removeProperty('--badge-cy');
+    return;
+  }
+  const colR = bellColEl.getBoundingClientRect();
+  const firstIng = document.querySelector('#team0 .tray .ing');
+  if (colR.height < 10 || !firstIng) return;
+  const ingR = firstIng.getBoundingClientRect();
+  const bellR = bellEl.getBoundingClientRect();
+  const badge = bellColEl.querySelector('.chef-badge');
+  const badgeH = badge ? badge.offsetHeight : 0;
+  const gap = Math.max(5, Math.round(colR.height * 0.012));
+  const half = (bellR.height || 0) / 2;
+  let cy = ingR.top + ingR.height / 2 - colR.top;   // 재료 1행의 세로 중앙
+  let badgeCy = cy - half - gap - badgeH / 2;        // 원형 아바타는 종 바로 위
+  if (badgeCy < badgeH / 2 + 2) { const push = (badgeH / 2 + 2) - badgeCy; cy += push; badgeCy += push; }
+  bellColEl.style.setProperty('--bell-cy', cy.toFixed(1) + 'px');
+  bellColEl.style.setProperty('--badge-cy', badgeCy.toFixed(1) + 'px');
+}
+
 /* ------------------------------------------------------------
    렌더링
    ------------------------------------------------------------ */
@@ -1712,6 +1725,7 @@ function startRound() {
   $('#tName0').textContent = names[0]; $('#tName1').textContent = names[1];
   showScreen('game');
   renderAll();
+  requestAnimationFrame(layoutBell);
   G.running = true;
   G.lastSec = G.duration;
   drawTimer(G.duration * 1000);
@@ -1990,6 +2004,10 @@ function setLowMode(on, { save = true, sound = false } = {}) {
   settings.low = !!on;
   if (save) saveSetting('ggoci-low', settings.low ? '1' : '0');
   updateLowUI();
+  layoutBell();
+  requestAnimationFrame(layoutBell);
+  setTimeout(layoutBell, 160);
+  setTimeout(layoutBell, 380);
   if (sound) sfx.click();
 }
 function toggleFullscreen() {
@@ -2142,7 +2160,7 @@ function embersLoop(ts) {
 /* ------------------------------------------------------------
    리사이즈 / 가시성
    ------------------------------------------------------------ */
-window.addEventListener('resize', () => { resizeEmbers(); });
+window.addEventListener('resize', () => { resizeEmbers(); layoutBell(); });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {});
 
 /* ------------------------------------------------------------
