@@ -952,6 +952,59 @@ body.low-mode .camp-deco{display:none}
   .sound-pill{font-size:11px; padding:2px 8px; top:4px; right:6px}
   .camp-corners{display:none}
 }
+
+/* ============================================================
+   👤 1인 모드 플레이 (기본은 2인 대결 그대로 · 연습할 때만 켜짐)
+   ============================================================ */
+.solo-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-family:var(--font-title); font-weight:400;
+  font-size:clamp(15px, min(2.9vh, 4.2vw), 28px); color:#ffe9b8; letter-spacing:.5px;
+  background:linear-gradient(180deg, rgba(56,46,84,.94), rgba(26,22,50,.96));
+  border:clamp(2px,.35vh,3.5px) solid #c89a52; border-radius:999px;
+  padding:clamp(4px,1vh,10px) clamp(18px,3.2vw,44px); cursor:pointer;
+  box-shadow:0 clamp(3px,.6vh,5px) 0 rgba(16,10,30,.9), inset 0 1px 0 rgba(255,230,180,.35);
+  touch-action:none; white-space:nowrap;
+  margin-top:calc(clamp(5px,1.15vh,12px) * -1 + 4px);
+}
+.solo-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(16,10,30,.9)}
+/* 1인: 상대 팀 패널을 숨기고 1팀 무대를 화면 가득 (가로: 무대 + 종 / 세로: 무대 위 + 종 아래) */
+body.solo-mode #team1{display:none}
+body.solo-mode #seriesBadge{display:none}
+body.solo-mode .series-final{display:none}
+body.solo-mode .result-cards{grid-template-columns:1fr; width:min(560px,100%)}
+body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 232px)}
+.solo-record{
+  display:flex; align-items:center; justify-content:center; gap:clamp(5px,1.2vw,14px); flex-wrap:wrap;
+  background:linear-gradient(180deg, rgba(34,28,64,.95), rgba(16,14,40,.96));
+  border:clamp(2px,.4vh,3px) solid #ffd166; border-radius:999px;
+  padding:clamp(4px,.9vh,9px) clamp(12px,2.6vw,30px);
+  box-shadow:0 6px 0 rgba(0,0,0,.35), 0 0 26px rgba(255,190,70,.4), inset 0 1px 0 rgba(255,230,170,.35);
+  font-family:var(--font-title); font-size:clamp(14px, min(2.8vh, 3.6vw), 27px); color:#fff3c4;
+  max-width:100%;
+}
+.solo-record[hidden]{display:none}
+.solo-record .sr-new{color:#ffd23f; text-shadow:0 2px 0 rgba(60,20,8,.9), 0 0 16px rgba(255,190,60,.7)}
+.solo-record .sr-best{color:#fff3c4; white-space:nowrap}
+.solo-record .sr-prev{color:#ffd98a; font-size:.8em; white-space:nowrap}
+.solo-record.new{animation:scoreBump .5s ease}
+@media (orientation:portrait){
+  body.solo-mode #arena{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto}
+  .solo-btn{font-size:clamp(14px, 3.9vw, 20px); padding:4px 18px; margin-top:calc(clamp(3px,.85dvh,8px) * -1 + 2px)}
+  .solo-record{font-size:clamp(12px, 3.5vw, 17px); padding:4px 12px; gap:5px}
+  body.solo-mode .result-top{flex-direction:column; gap:clamp(4px,.9vh,10px); text-align:center; padding:clamp(6px,1.4vh,14px) 12px}
+  body.solo-mode .result-top > div{text-align:center}
+  body.solo-mode .result-kicker{text-align:center}
+  body.solo-mode #winnerTitle{font-size:clamp(18px, 5vw, 28px); word-break:keep-all}
+}
+@media (orientation:portrait) and (max-height: 700px){
+  .solo-btn{font-size:13.5px; padding:3px 16px; margin-top:-1px}
+}
+@media (orientation:landscape) and (max-height: 520px){
+  body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(96px,15vmin,150px)}
+  .solo-btn{font-size:13px; padding:0 14px; margin-top:-1px; border-width:2px}
+  .solo-record{font-size:14px; padding:3px 12px}
+}
 </style>
 </head>
 <body>
@@ -1071,6 +1124,7 @@ body.low-mode .camp-deco{display:none}
         <button id="resetCumStart" class="cum-reset" type="button">누적 지우기</button>
       </div>
       <button id="startBtn" class="start-btn" type="button"><span class="spud">🍢</span> 꼬지 끼우기 시작</button>
+      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
     </div>
   </div>
@@ -1135,6 +1189,7 @@ body.low-mode .camp-deco{display:none}
         <h2 id="winnerTitle">🏆 승리!</h2>
       </div>
     </div>
+    <div class="solo-record" id="soloRecord" hidden></div>
     <div class="series-final" id="seriesFinal"></div>
     <div class="result-cards" id="resultCards"></div>
     <div class="result-actions">
@@ -1547,6 +1602,19 @@ const G = {
 };
 /* 누적 스코어 (몇 대 몇) — '또 하기'·'처음으로'에서도 유지, '누적 지우기'에서만 0:0 */
 const series = { wins: [0, 0], draws: 0, total: [0, 0] };
+/* 👤 1인 모드 플레이 (기본은 2인 대결) + localStorage 최고 기록 */
+let solo = false;
+const STORE_SOLO_BEST = 'ggoci-solo-best-v1';
+const soloBest = { made: 0 };
+let soloNewRecord = false;
+let soloPrevBest = 0;
+try {
+  const sb = JSON.parse(localStorage.getItem(STORE_SOLO_BEST) || 'null');
+  if (sb) soloBest.made = Math.max(0, Math.floor(+sb.made) || 0);
+} catch (e) {}
+function saveSoloBest() {
+  try { localStorage.setItem(STORE_SOLO_BEST, JSON.stringify({ made: soloBest.made })); } catch (e) {}
+}
 
 function newTeam(idx) { return { idx, pos: 0, wrongStreak: 0, ready: false, readyAt: 0 }; }
 
@@ -1643,7 +1711,7 @@ function renderTeam(idx) {
   if (!t || !order) return;
   const teamEl = $('#team' + idx);
   teamEl.classList.toggle('ready', !!t.ready);
-  $('#tCount' + idx).innerHTML = '꼬지 <b>' + (series.total[idx] + G.doneCnt[idx]) + '</b>개';
+  $('#tCount' + idx).innerHTML = '꼬지 <b>' + ((solo ? 0 : series.total[idx]) + G.doneCnt[idx]) + '</b>개';
   const stEl = $('#tStreak' + idx);
   if (G.lastWinner === idx && G.streak[idx] >= 2) { stEl.textContent = '🔥 ' + G.streak[idx] + '연속!'; stEl.classList.add('on'); }
   else { stEl.classList.remove('on'); stEl.textContent = ''; }
@@ -1741,7 +1809,9 @@ function clearGrillFX() {
   if (bellColEl) bellColEl.classList.remove('ready');
 }
 
-function startRound() {
+function startRound(mode) {
+  solo = (mode === 'solo');
+  document.body.classList.toggle('solo-mode', solo);
   ac(); restoreGame();
   G.gen++;
   makeOrders();
@@ -1915,23 +1985,68 @@ function finishRound() {
   silenceGame();
   cancelSpeech();
   drawTimer(0);
-  // 이번 판 승수 누적 (무승부는 승수 없이 무승부 횟수만)
-  const a = G.doneCnt[0], b = G.doneCnt[1];
-  if (a > b) series.wins[0]++; else if (b > a) series.wins[1]++; else series.draws++;
-  series.total[0] += a; series.total[1] += b;
-  updateSeriesUI(true);
+  if (solo) {
+    // 1인 연습: 승패·누적 스코어 대신 내 기록 + 최고 기록 갱신 (2인 전적은 그대로)
+    const made = G.doneCnt[0];
+    soloPrevBest = soloBest.made;
+    soloNewRecord = made > soloBest.made;
+    if (soloNewRecord) { soloBest.made = made; saveSoloBest(); }
+  } else {
+    // 이번 판 승수 누적 (무승부는 승수 없이 무승부 횟수만)
+    const a = G.doneCnt[0], b = G.doneCnt[1];
+    if (a > b) series.wins[0]++; else if (b > a) series.wins[1]++; else series.draws++;
+    series.total[0] += a; series.total[1] += b;
+    updateSeriesUI(true);
+  }
   buildResult();
   showScreen('result');
   // 결과 팡파레는 gameGain을 거치지 않고 직접 재생
   sfx.fanfare(actx ? actx.destination : null);
   const names = teamNames();
-  const line = a === b ? '무승부예요!' : names[a > b ? 0 : 1] + ' 승리!';
+  const a = G.doneCnt[0], b = G.doneCnt[1];
+  const line = solo
+    ? (a > 0 ? '연습 끝! 꼬지 ' + a + '개 만들었어요!' : '연습 끝! 다음엔 더 많이 구워 봐요!')
+    : (a === b ? '무승부예요!' : names[a > b ? 0 : 1] + ' 승리!');
   const endGen = G.gen;
   setTimeout(() => { if (G.finished && endGen === G.gen) speak(line); }, 500);
   spawnConfetti();
 }
 
+function buildSoloResult() {
+  const names = teamNames();
+  const made = G.doneCnt[0];
+  const best = soloBest.made;
+  $('#winnerTitle').textContent = '🎉 연습 완료! 내 기록: ' + made + '개';
+  const rec = $('#soloRecord');
+  rec.hidden = false;
+  rec.classList.remove('new'); void rec.offsetWidth;
+  if (soloNewRecord) {
+    rec.classList.add('new');
+    rec.innerHTML = '<span class="sr-new">🏆 최고 기록!</span>'
+      + '<span class="sr-best">최고 ' + best + '개</span>'
+      + (soloPrevBest > 0 ? '<span class="sr-prev">지난 최고 ' + soloPrevBest + '개</span>' : '');
+  } else {
+    rec.innerHTML = '<span class="sr-best">최고 기록: ' + best + '개</span>'
+      + (made === 0 ? '<span class="sr-prev">다음엔 더 많이 구워 봐요!</span>' : '');
+  }
+  seriesFinal.innerHTML = '';
+  $('#resultCards').innerHTML =
+    '<div class="rcard team0 solo-card">'
+    + '<div class="rband"></div>'
+    + '<div class="rmedal">🍢</div>'
+    + '<div class="rname">' + escapeHTML(names[0]) + '</div>'
+    + '<div class="rcount">꼬지 <b>' + made + '</b>개</div>'
+    + '</div>';
+  $('#againBtn').textContent = '🔁 다시 연습';
+  $('#homeBtn').textContent = '👥 2인 대결로';
+  spawnConfetti();
+}
+
 function buildResult() {
+  if (solo) { buildSoloResult(); return; }
+  $('#soloRecord').hidden = true;
+  $('#againBtn').textContent = '🔄 또 하기';
+  $('#homeBtn').textContent = '🏕️ 처음으로';
   const names = teamNames();
   const a = G.doneCnt[0], b = G.doneCnt[1];
   const tie = a === b, aWin = a > b;
@@ -2009,6 +2124,8 @@ function abortToStart() {
   ambientSync({ immediate: true });
   silenceGame();
   cancelSpeech();
+  solo = false;                 // 연습을 끝내면 기본 2인 대결 세팅으로
+  document.body.classList.remove('solo-mode');
   showScreen('start');
   G.duration = settings.duration;
   drawTimer(settings.duration * 1000);
@@ -2133,9 +2250,16 @@ function initControls() {
     const n = teamNames(); $('#name0').value = n[0]; $('#name1').value = n[1];
     applyNames();
     sfx.click();
-    startRound();
+    startRound('duel');
   });
-  $('#againBtn').addEventListener('click', () => { sfx.click(); startRound(); });
+  $('#soloBtn').addEventListener('click', () => {
+    ac();
+    const n = teamNames(); $('#name0').value = n[0]; $('#name1').value = n[1];
+    applyNames();
+    sfx.click();
+    startRound('solo');
+  });
+  $('#againBtn').addEventListener('click', () => { sfx.click(); startRound(solo ? 'solo' : 'duel'); });
   $('#homeBtn').addEventListener('click', () => { sfx.click(); abortToStart(); });
   $('#resetCumStart').addEventListener('click', function () { armResetBtn(this, resetSeries); });
   seriesFinal.addEventListener('click', e => {
@@ -2233,7 +2357,8 @@ if (new URLSearchParams(location.search).has('debug')) {
         streak: G.streak.slice(), lastWinner: G.lastWinner,
         teams: G.teams.map(t => t ? { pos: t.pos, wrongStreak: t.wrongStreak, ready: t.ready } : null),
         screen: ['start', 'game', 'result'].find(k => screenEls[k].classList.contains('show')),
-        lowMode: settings.low, muted, settings: JSON.parse(JSON.stringify(settings)),
+        lowMode: settings.low, muted, solo, soloBest: { ...soloBest }, soloNewRecord,
+        settings: JSON.parse(JSON.stringify(settings)),
         audio: {
           actxState: actx ? actx.state : null,
           gameGain: gameGain ? +gameGain.gain.value.toFixed(4) : null,
@@ -2243,7 +2368,10 @@ if (new URLSearchParams(location.search).has('debug')) {
         }
       };
     },
-    start() { startRound(); },
+    start() { startRound('duel'); },
+    startSolo() { startRound('solo'); },
+    startDuel() { startRound('duel'); },
+    setSoloBest(made) { soloBest.made = Math.max(0, Math.floor(+made) || 0); saveSoloBest(); },
     endNow() { if (G.running) finishRound(); },
     setRemaining(sec) { if (G.running && !G.paused) G.endAt = performance.now() + sec * 1000; },
     resetCum() { resetSeries(); },
