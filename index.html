@@ -141,7 +141,7 @@ img{pointer-events:none}
   font-family:var(--font-title); font-size:clamp(18px, 2.8vh, 30px); line-height:1; letter-spacing:.5px;
   color:#fff1d0; text-shadow:0 2.5px 0 #3a2110, 0 0 16px rgba(255,190,70,.35);
 }
-/* 꼬마 요리사 전루시 — 모닥불에 꼬지 굽는 누끼(투명) 일러스트. 카드 테두리·이름표 없이 밤 캠핑장 위에 자연스럽게 */
+/* 꼬마 요리사 — 모닥불에 꼬지 굽는 누끼(투명) 일러스트. 카드 테두리·이름표 없이 밤 캠핑장 위에 자연스럽게 */
 .chef-art{
   position:relative; flex:none; display:flex; align-items:flex-end; justify-content:center;
   height:clamp(200px, 57vh, 560px); aspect-ratio:896 / 1120;
@@ -832,12 +832,12 @@ body.low-mode .camp-deco{display:none}
   .gate-emoji{font-size:clamp(13.5px, 2.3dvh, 21px)}
   .gate-name{font-size:clamp(14px, 2.3dvh, 21px)}
   .start-body{flex-direction:column; gap:clamp(2px, .9dvh, 9px); width:100%}
-  .chef-art{height:clamp(130px, 21dvh, 210px)}
+  .chef-art{height:clamp(92px, 15.2dvh, 180px)}
   .title-arch{width:min(186px, 47vw); margin-bottom:-21px}
   .sign-board h1{font-size:clamp(26px, 5.1dvh, 42px)}
-  .story{font-size:clamp(11px, 1.92dvh, 15.5px); padding:2px 10px; margin-top:6px; border-radius:14px}
-  .howto{font-size:clamp(10.5px, 1.65dvh, 14.5px); margin-top:3px}
-  .start-main{gap:clamp(3px, .85dvh, 8px); width:100%}
+  .story{font-size:clamp(11px, 1.92dvh, 15.5px); padding:2px 10px; margin-top:4px; border-radius:14px}
+  .howto{font-size:clamp(10.5px, 1.65dvh, 14.5px); margin-top:2px}
+  .start-main{gap:clamp(2px, .6dvh, 6px); width:100%}
   .menu-board{width:100%; padding:7px 7px; gap:4px; border-radius:14px}
   .menu-row{gap:5px}
   .menu-label{font-size:11.5px; padding:3px 5px; min-width:48px}
@@ -858,7 +858,7 @@ body.low-mode .camp-deco{display:none}
   .cum-name.t0{grid-area:n0}
   .cum-name.t1{grid-area:n1}
   .cum-reset{grid-area:rs; font-size:11px; padding:2px 8px; min-height:26px}
-  .start-btn{font-size:clamp(21px, 3.4dvh, 28px); padding:7px 26px}
+  .start-btn{font-size:clamp(21px, 3.4dvh, 28px); padding:5px 26px}
   .sound-pill{font-size:12px; padding:3px 9px}
   .camp-corners{font-size:clamp(18px, 3vh, 26px)}
   .result-wrap{gap:6px}
@@ -870,7 +870,7 @@ body.low-mode .camp-deco{display:none}
   .start-wrap{gap:4px}
   .camp-gate{width:min(84vw, 350px)}
   .start-body{gap:2px}
-  .chef-art{height:clamp(110px, 17.5dvh, 180px)}
+  .chef-art{height:clamp(74px, 12.6dvh, 150px)}
   .title-arch{width:min(160px, 42vw); margin-bottom:-22px}
   .title-sign{margin-bottom:4px}
   .story{font-size:11px; margin-top:5px; padding:1px 9px}
@@ -887,7 +887,7 @@ body.low-mode .camp-deco{display:none}
   .grill{height:58px}
   .t-name{font-size:14px}
   .t-count{font-size:13px}
-  .start-btn{font-size:19px; padding:5px 22px}
+  .start-btn{font-size:19px; padding:3px 22px}
   .sign-board h1{font-size:26px}
 }
 
@@ -965,9 +965,11 @@ body.low-mode .camp-deco{display:none}
   padding:clamp(4px,1vh,10px) clamp(18px,3.2vw,44px); cursor:pointer;
   box-shadow:0 clamp(3px,.6vh,5px) 0 rgba(16,10,30,.9), inset 0 1px 0 rgba(255,230,180,.35);
   touch-action:none; white-space:nowrap;
-  margin-top:calc(clamp(5px,1.15vh,12px) * -1 + 4px);
+  margin-top:clamp(6px,1.05dvh,10px);
 }
 .solo-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(16,10,30,.9)}
+/* 1인·2인 플레이 모드 토글: 좁은 폰에서도 두 버튼이 나란히 한 줄로 */
+#modeSeg button{white-space:nowrap; font-size:clamp(11px, min(1.62dvh, 3.05vw), 14px); letter-spacing:-.02em; padding-left:2px; padding-right:2px}
 /* 1인: 상대 팀 패널을 숨기고 1팀 무대를 화면 가득 (가로: 무대 + 종 / 세로: 무대 위 + 종 아래) */
 body.solo-mode #team1{display:none}
 body.solo-mode #seriesBadge{display:none}
@@ -990,7 +992,7 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
 .solo-record.new{animation:scoreBump .5s ease}
 @media (orientation:portrait){
   body.solo-mode #arena{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto}
-  .solo-btn{font-size:clamp(14px, 3.9vw, 20px); padding:4px 18px; margin-top:calc(clamp(3px,.85dvh,8px) * -1 + 2px)}
+  .solo-btn{font-size:clamp(14px, 3.9vw, 20px); padding:4px 18px; margin-top:clamp(6px,.9dvh,8px)}
   .solo-record{font-size:clamp(12px, 3.5vw, 17px); padding:4px 12px; gap:5px}
   body.solo-mode .result-top{flex-direction:column; gap:clamp(4px,.9vh,10px); text-align:center; padding:clamp(6px,1.4vh,14px) 12px}
   body.solo-mode .result-top > div{text-align:center}
@@ -998,16 +1000,60 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
   body.solo-mode #winnerTitle{font-size:clamp(18px, 5vw, 28px); word-break:keep-all}
 }
 @media (orientation:portrait) and (max-height: 700px){
-  .solo-btn{font-size:13.5px; padding:3px 16px; margin-top:-1px}
+  .solo-btn{font-size:13.5px; padding:3px 16px; margin-top:5px}
 }
 @media (orientation:landscape) and (max-height: 520px){
   body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(96px,15vmin,150px)}
-  .solo-btn{font-size:13px; padding:0 14px; margin-top:-1px; border-width:2px}
+  .solo-btn{font-size:13px; padding:0 14px; margin-top:2px; border-width:2px}
   .solo-record{font-size:14px; padding:3px 12px}
+}
+
+/* ============================================================
+   저작권 3종 — ① 연보라 워터마크 · ② 사용 약속 모달 · ③ 하단 안내
+   ============================================================ */
+#copyrightWatermark{position:fixed;inset:-20%;z-index:15;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:64px;transform:rotate(-24deg);-webkit-user-select:none;user-select:none}
+#copyrightWatermark span{font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:.09em;color:rgba(150,118,208,.055);white-space:nowrap;line-height:1}
+.promise-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(190,170,255,.42),rgba(58,38,92,.74));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.promise-modal[hidden]{display:none}
+.promise-modal.show{opacity:1}
+.promise-card{width:min(100%,372px);padding:16px 16px 14px;border-radius:28px;text-align:center;background:linear-gradient(180deg,#fffdf9 0%,#f1eaff 100%);border:3.5px solid #b9a6ef;box-shadow:0 10px 0 rgba(110,84,190,.28),0 22px 46px rgba(40,26,80,.5);display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.25,1.4,.45,1)}
+.promise-modal.show .promise-card{transform:translateY(0) scale(1)}
+.promise-heart{font-size:42px;line-height:1;filter:drop-shadow(0 2px 3px rgba(90,60,160,.3))}
+.promise-title{margin:0;font-weight:800;font-size:27px;line-height:1.1;color:#5b3fa8;letter-spacing:-.01em}
+.promise-pill{display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;font-size:15px;line-height:1.32;padding:8px 8px;border-radius:18px;white-space:nowrap;letter-spacing:-.02em}
+.promise-pill.free{background:#e4f7ea;color:#1f7a4c;border:1.6px solid #a9dfc0}
+.promise-pill.ban{background:#ffe4e8;color:#b3264a;border:1.6px solid #f6b3bc}
+.promise-btn{width:100%;margin-top:2px;font-weight:800;font-size:19px;line-height:1.1;padding:13px 10px 12px;border-radius:999px;color:#fff;background:linear-gradient(180deg,#a892f5 0%,#7c62e0 100%);border:2px solid #5f48bf;box-shadow:0 4px 0 #4a35a0;white-space:nowrap;cursor:pointer;transition:transform .07s,box-shadow .07s}
+.promise-btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.promise-note{font-weight:700;font-size:12px;color:#6b5a8a;line-height:1.25;white-space:nowrap}
+.promise-copy{font-weight:600;font-size:10px;color:#9a8cb8;line-height:1.2;white-space:nowrap}
+.copy-line{position:fixed;left:50%;bottom:calc(clamp(3px,.6dvh,8px) + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;width:max-content;max-width:100vw;padding:2px 10px;border-radius:12px;background:rgba(255,250,238,.68);color:rgba(84,52,28,.9);text-shadow:0 1px 0 rgba(255,252,240,.9);font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(7.5px,min(2.02vw,1.22dvh),10px);letter-spacing:-.01em;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:1px}
+.copy-line span{white-space:nowrap}
+/* 좁은 휴대폰(360px 폭): 시작 화면을 한 뼘 더 압축해 하단 안내까지 겹침 없이 */
+@media (orientation:portrait) and (max-width: 380px){
+  .chef-art{height:clamp(72px, 12.2dvh, 150px)}
+  .story{margin-top:2px}
+  .start-btn{padding:4px 22px}
+}
+@media (orientation:portrait) and (max-width: 380px) and (max-height: 700px){
+  .chef-art{height:clamp(56px, 10.2dvh, 130px)}
+  .start-btn{padding:3px 20px}
 }
 </style>
 </head>
 <body>
+<div id="copyrightWatermark" aria-hidden="true"></div>
+<div id="promiseModal" class="promise-modal" role="dialog" aria-modal="true" aria-labelledby="promiseTitle" hidden>
+  <div class="promise-card">
+    <div class="promise-heart" aria-hidden="true">💜</div>
+    <h2 class="promise-title" id="promiseTitle">사용 약속</h2>
+    <div class="promise-pill free">학교 · 유치원 · 가정에서는<br>마음껏 무료로 놀 수 있어요</div>
+    <div class="promise-pill ban">유료 강의 · 학원 사용과<br>재배포는 하지 않기로 약속해요</div>
+    <button id="promiseOk" class="promise-btn" type="button">약속하고 들어가기</button>
+    <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
+    <div class="promise-copy">© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
 <!-- 모든 SVG가 함께 쓰는 그라디언트 정의 (숨긴 화면 안에 두면 안 됨!) -->
 <svg id="svgDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
@@ -1027,8 +1073,8 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
 
 <!-- ================= 시작 화면 ================= -->
 <section id="startScreen" class="screen show">
-  <button class="sound-pill sound-toggle" type="button" aria-label="소리 켜기/끄기">
-    <span class="snd-ico">🔊</span><span class="lbl">소리</span>
+  <button class="sound-pill sound-toggle" type="button" aria-label="소리 켜기/끄기" aria-pressed="false">
+    <span class="snd-ico">🔇</span><span class="lbl">소리</span>
   </button>
   <div class="camp-corners" aria-hidden="true"><span>🌲⛺</span><span>⛺🌲</span></div>
   <div class="start-wrap">
@@ -1085,6 +1131,13 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
           <p class="howto"><b>순서대로</b> 끼워 숯불 꼬지를 만들어요! 🔔</p>
         </div>
       <div class="menu-board">
+        <div class="menu-row mode-row">
+          <span class="menu-label">모드</span>
+          <div class="seg mode" id="modeSeg" data-group="mode">
+            <button type="button" data-mode="solo" data-val="solo" class="on">👤 1인 플레이 모드</button>
+            <button type="button" data-mode="duel" data-val="duel">👥 2인 플레이 모드</button>
+          </div>
+        </div>
         <div class="menu-row">
           <span class="menu-label">난이도</span>
           <div class="seg" data-group="diff">
@@ -1096,7 +1149,7 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
         <div class="menu-row">
           <span class="menu-label">시간</span>
           <div class="seg" data-group="duration">
-            <button type="button" data-val="30" class="on">30초</button>
+            <button type="button" data-val="20" class="on">20초</button>
             <button type="button" data-val="60">1분</button>
             <button type="button" data-val="120">2분</button>
           </div>
@@ -1124,9 +1177,13 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
         <button id="resetCumStart" class="cum-reset" type="button">누적 지우기</button>
       </div>
       <button id="startBtn" class="start-btn" type="button"><span class="spud">🍢</span> 꼬지 끼우기 시작</button>
-      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
     </div>
+  </div>
+  <!-- 저작권 3종 ③ 하단 안내 -->
+  <div class="copy-line">
+    <span>© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000) · 학교·유치원·가정에서 무료로 마음껏 놀아요</span>
+    <span>유료 강의·기관 사용은 인스타 DM 문의</span>
   </div>
 </section>
 
@@ -1183,7 +1240,7 @@ body.solo-mode #arena{grid-template-columns:minmax(0,1fr) clamp(122px, 15vmin, 2
   <div class="confetti" id="confetti"></div>
   <div class="result-wrap">
     <div class="result-top">
-      <div class="mascot-ring" role="img" aria-label="꼬마 요리사 전루시"><img src="assets/chef-lucy.webp" alt=""></div>
+      <div class="mascot-ring" role="img" aria-label="꼬마 요리사"><img src="assets/chef-lucy.webp" alt=""></div>
       <div>
         <p class="result-kicker">🔥 모닥불 앞 꼬지 숯불구이 끝!</p>
         <h2 id="winnerTitle">🏆 승리!</h2>
@@ -1264,12 +1321,9 @@ const rand = (a, b) => a + Math.random() * (b - a);
    설정 / 상수
    ------------------------------------------------------------ */
 const DEFAULT_NAMES = ['간장 양념 꼬지', '매운 양념 꼬지'];
-const settings = { duration: 30, len: 4, names: [...DEFAULT_NAMES], low: false };
-let muted = false;
-try { muted = localStorage.getItem('ggoci-muted') === '1'; } catch (e) {}
-try { settings.low = localStorage.getItem('ggoci-low') === '1'; } catch (e) {}
-try { const d = +localStorage.getItem('ggoci-duration'); if (d === 30 || d === 60 || d === 120) settings.duration = d; } catch (e) {}
-try { const l = +localStorage.getItem('ggoci-len'); if (l === 4 || l === 5 || l === 7) settings.len = l; } catch (e) {}
+const settings = { duration: 20, len: 4, names: [...DEFAULT_NAMES], low: false };
+let muted = true;   /* 🔇 소리 기본 OFF — 직접 소리 버튼을 눌러야 켜짐 */
+/* 시작 화면 기본값(하·4개 / 20초 / 기본 화면)은 저장값으로 덮지 않는다 — 페이지를 열 때마다 왼쪽 첫 버튼으로 시작 */
 try {
   const n = JSON.parse(localStorage.getItem('ggoci-names') || 'null');
   if (Array.isArray(n) && n.length === 2) {
@@ -1581,6 +1635,16 @@ function speak(text) {
   } catch (e) {}
 }
 function cancelSpeech() { if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} } }
+/* 🔇 앱을 나가거나 숨기거나 닫을 때: BGM·모닥불 앰비언스·효과음·말소리 전부 즉시 정지 */
+function hardSilence() {
+  bgmPause();
+  ambientSync({ immediate: true });
+  silenceGame();
+  cancelSpeech();
+  try { if (actx && actx.state === 'running') actx.suspend(); } catch (e) {}
+}
+window.addEventListener('pagehide', hardSilence);
+window.addEventListener('beforeunload', hardSilence);
 
 /* ------------------------------------------------------------
    상태
@@ -1596,14 +1660,15 @@ let callBannerEl = null, bellEl = null, bellColEl = null;
 
 const G = {
   running: false, paused: false, finished: false, gen: 0,
-  duration: 30, endAt: 0, remainMs: 0, raf: 0, lastSec: -1,
+  duration: 20, endAt: 0, remainMs: 0, raf: 0, lastSec: -1,
   orders: [], orderIdx: 0, cardLocked: false, landing: [{}, {}],
   teams: [], doneCnt: [0, 0], lastWinner: -1, streak: [0, 0]
 };
 /* 누적 스코어 (몇 대 몇) — '또 하기'·'처음으로'에서도 유지, '누적 지우기'에서만 0:0 */
 const series = { wins: [0, 0], draws: 0, total: [0, 0] };
-/* 👤 1인 모드 플레이 (기본은 2인 대결) + localStorage 최고 기록 */
+/* 👤 1인 플레이 모드 (시작 화면 모드 선택) + localStorage 최고 기록 */
 let solo = false;
+let modeSel = 'solo';   /* 시작 화면에서 고른 플레이 모드 — 기본은 왼쪽 첫 버튼(1인 플레이 모드) */
 const STORE_SOLO_BEST = 'ggoci-solo-best-v1';
 const soloBest = { made: 0 };
 let soloNewRecord = false;
@@ -1663,7 +1728,7 @@ function teamHTML(idx) {
 function buildArena() {
   arenaEl.innerHTML = teamHTML(0)
     + '<div id="bellCol">'
-    +   '<div class="chef-badge" role="img" aria-label="꼬마 요리사 전루시"><img src="assets/chef-lucy.webp" alt=""></div>'
+    +   '<div class="chef-badge" role="img" aria-label="꼬마 요리사"><img src="assets/chef-lucy.webp" alt=""></div>'
     +   '<div class="bell-stage">'
     +     '<button id="bell" type="button" aria-label="종 치기 버튼">' + BELL_SVG + '<span class="bell-lbl">종!</span></button>'
     +     '<div class="bell-tip">지금 종! 🔔</div>'
@@ -2217,7 +2282,9 @@ function initControls() {
     seg.addEventListener('click', e => {
       const btn = e.target.closest('button'); if (!btn) return;
       const group = seg.dataset.group;
-      if (group === 'diff') {
+      if (group === 'mode') {
+        modeSel = btn.dataset.mode === 'solo' ? 'solo' : 'duel';
+      } else if (group === 'diff') {
         settings.len = +btn.dataset.val; saveSetting('ggoci-len', String(settings.len));
       } else if (group === 'duration') {
         settings.duration = +btn.dataset.val; saveSetting('ggoci-duration', String(settings.duration));
@@ -2250,14 +2317,7 @@ function initControls() {
     const n = teamNames(); $('#name0').value = n[0]; $('#name1').value = n[1];
     applyNames();
     sfx.click();
-    startRound('duel');
-  });
-  $('#soloBtn').addEventListener('click', () => {
-    ac();
-    const n = teamNames(); $('#name0').value = n[0]; $('#name1').value = n[1];
-    applyNames();
-    sfx.click();
-    startRound('solo');
+    startRound(modeSel);
   });
   $('#againBtn').addEventListener('click', () => { sfx.click(); startRound(solo ? 'solo' : 'duel'); });
   $('#homeBtn').addEventListener('click', () => { sfx.click(); abortToStart(); });
@@ -2270,7 +2330,9 @@ function initControls() {
     $('#fsBtn').textContent = document.fullscreenElement ? '🗗' : '⛶';
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && G.running && !G.paused) togglePause(true);
+    if (!document.hidden) return;
+    hardSilence();
+    if (G.running && !G.paused) togglePause(true);
   });
 }
 
@@ -2329,6 +2391,7 @@ G.duration = settings.duration;
 G.teams = [newTeam(0), newTeam(1)];
 $('#name0').value = settings.names[0];
 $('#name1').value = settings.names[1];
+$$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === modeSel));
 $$('.seg[data-group="diff"] button').forEach(b => b.classList.toggle('on', +b.dataset.val === settings.len));
 $$('.seg[data-group="duration"] button').forEach(b => b.classList.toggle('on', +b.dataset.val === settings.duration));
 updateLowUI();
@@ -2378,6 +2441,40 @@ if (new URLSearchParams(location.search).has('debug')) {
     setLow(on) { setLowMode(on); }
   };
 }
+})();
+</script>
+<script>
+/* 저작권 3종 — ① 연보라 워터마크 · ② 첫 방문 1회 「사용 약속」 확인 모달 · ③ 하단 안내 */
+(() => {
+  'use strict';
+  const YEAR = 2027, KEY = 'ggoci-promise-v1', MARK = '@lucy_ssam_2000';
+  const wm = document.getElementById('copyrightWatermark');
+  if (wm && !wm.childElementCount) {
+    const row = Array(4).fill(MARK).join('      ');
+    let html = '';
+    for (let i = 0; i < 9; i++) html += '<span>' + row + '</span>';
+    wm.innerHTML = html;
+  }
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(YEAR); });
+  const el = document.getElementById('promiseModal');
+  if (!el) return;
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === '1') { el.hidden = true; return; }
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+  const btn = document.getElementById('promiseOk');
+  let closed = false;
+  const close = () => {
+    if (el.hidden || closed) return;
+    closed = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    el.classList.remove('show');
+    setTimeout(() => { el.hidden = true; }, 280);
+  };
+  btn.addEventListener('click', close);
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') close(); });
 })();
 </script>
 </body>
